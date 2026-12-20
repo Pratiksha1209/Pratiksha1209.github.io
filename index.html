@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratiksha Mahesh Dudhale | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: rgba(17, 24, 39, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent1: #38bdf8;
+      --accent2: #818cf8;
+      --success: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(129, 140, 248, 0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 15, 25, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border); cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #0b0f19; border: none;
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-outline { background: rgba(255,255,255,0.03); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent1); color: var(--accent1); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 72px 0; }
+    .section-title {
+      font-size: 1.9rem; font-weight: 700; margin-bottom: 10px;
+      background: linear-gradient(90deg, #fff, var(--accent1));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .section-sub { color: var(--muted); margin-bottom: 32px; max-width: 680px; }
+
+    /* Hero */
+    .hero { padding: 84px 0 56px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      background: rgba(52, 211, 153, 0.12); color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.3); margin-bottom: 20px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 10px var(--success); }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; margin-bottom: 12px; }
+    .hero h2 { font-size: clamp(1.05rem, 2.2vw, 1.4rem); color: var(--accent1); font-weight: 500; margin-bottom: 18px; }
+    .hero p { color: var(--muted); max-width: 720px; font-size: 1.03rem; margin-bottom: 28px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .stat-card .num { font-size: 1.7rem; font-weight: 800; color: var(--accent1); }
+    .stat-card .lbl { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+
+    /* Grids & Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      display: flex; flex-direction: column; gap: 12px; transition: 0.2s ease;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.5); transform: translateY(-3px); }
+    .card h3 { font-size: 1.15rem; color: #fff; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .impact {
+      font-size: 0.85rem; color: #6ee7b7; background: rgba(16, 185, 129, 0.1);
+      border-left: 3px solid var(--success); padding: 8px 10px; border-radius: 6px;
+    }
+    .card-footer { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .link-sm { color: var(--accent1); font-size: 0.88rem; font-weight: 600; }
+    .link-sm:hover { text-decoration: underline; }
+
+    /* Filters */
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .filter-btn {
+      padding: 8px 16px; border-radius: 999px; background: var(--card);
+      border: 1px solid var(--border); color: var(--muted); cursor: pointer; font-weight: 600; font-size: 0.88rem;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #0b0f19; border-color: transparent;
+    }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 16px; }
+    .tl-item {
+      background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent1);
+      border-radius: 12px; padding: 20px;
+    }
+    .tl-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+    .tl-role { font-weight: 700; font-size: 1.05rem; }
+    .tl-date { color: var(--accent1); font-size: 0.86rem; font-weight: 600; }
+    .tl-item p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Certifications */
+    .cert-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .cert-list li {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+      font-size: 0.9rem; color: var(--muted);
+    }
+    .cert-list strong { color: #fff; display: block; margin-bottom: 2px; }
+
+    /* Contact */
+    .contact-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 32px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    footer {
+      border-top: 1px solid var(--border); text-align: center;
+      padding: 28px 20px; color: var(--muted); font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <a href="#top" class="logo">Pratiksha.</a>
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+        <a href="pratiksha_dudhale_resume.pdf" download class="btn btn-primary">Download Resume</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge"><span class="dot"></span> Open to Embedded Systems, IoT &amp; AI/Software Roles (2027 Batch)</div>
+      <h1>Pratiksha Mahesh Dudhale</h1>
+      <h2>Electronics &amp; Telecommunication Engineer | AI/ML, IoT &amp; Full-Stack Developer</h2>
+      <p>
+        Fourth-year B.E. E&amp;TC student at KJ College of Engineering &amp; Management Research, Pune. I build end-to-end systems bridging ESP32/MPU6050 embedded hardware, PyTorch/FastAPI AI pipelines, and React Native &amp; Full-Stack web applications. Published researcher and <strong>Smart India Hackathon 2026 Top 25 College Nominee</strong>.
+      </p>
+      <div class="cta-row">
+        <a href="https://github.com/Pratiksha1209" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Profile</a>
+        <a href="https://www.linkedin.com/in/pratiksha-dudhale-767b4b377" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn Profile</a>
+        <a href="pratiksha_dudhale_resume.pdf" download class="btn btn-outline">Download Resume</a>
+        <a href="#projects" class="btn btn-outline">View Projects</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card"><div class="num">Top 25</div><div class="lbl">SIH 2026 College Nominee</div></div>
+        <div class="stat-card"><div class="num">10+</div><div class="lbl">Built Projects</div></div>
+        <div class="stat-card"><div class="num">5</div><div class="lbl">Industry Internships</div></div>
+        <div class="stat-card"><div class="num">2</div><div class="lbl">Journal Publications (IJRASET &amp; IRJMETS)</div></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">Technical Skills</h2>
+      <p class="section-sub">Core stack spanning embedded hardware, AI/ML modeling, mobile apps, and full-stack development.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>AI &amp; Data Science</h3>
+          <div class="tags">
+            <span class="tag">PyTorch</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span>
+            <span class="tag">Scikit-learn</span><span class="tag">Librosa</span><span class="tag">NumPy</span>
+            <span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">ReportLab</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Hardware &amp; IoT</h3>
+          <div class="tags">
+            <span class="tag">ESP32</span><span class="tag">ESP-NOW</span><span class="tag">Wi-Fi / MQTT</span>
+            <span class="tag">Arduino</span><span class="tag">MPU6050 IMU</span><span class="tag">MFRC522 RFID</span>
+            <span class="tag">PCA9685</span><span class="tag">SG90 Servos</span><span class="tag">16x2 I2C LCD</span><span class="tag">HiveMQ</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Java</span><span class="tag">C++</span>
+            <span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">HTML5</span>
+            <span class="tag">CSS3</span><span class="tag">VHDL</span><span class="tag">Verilog HDL</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Web, Mobile &amp; Databases</h3>
+          <div class="tags">
+            <span class="tag">React Native</span><span class="tag">Redux</span><span class="tag">Context API</span>
+            <span class="tag">Formik</span><span class="tag">React / Vite</span><span class="tag">FastAPI</span>
+            <span class="tag">Streamlit</span><span class="tag">Swing / JavaFX</span><span class="tag">MongoDB</span><span class="tag">MySQL</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Tools &amp; Platforms</h3>
+          <div class="tags">
+            <span class="tag">VS Code</span><span class="tag">Arduino IDE</span><span class="tag">Eclipse IDE</span>
+            <span class="tag">KiCad</span><span class="tag">Tinkercad</span><span class="tag">Processing</span>
+            <span class="tag">SnapMagic</span><span class="tag">Power BI</span><span class="tag">GitHub</span><span class="tag">VirtualBox</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-sub">Hands-on internships across AI, mobile apps, robotics/IoT, and full-stack web development.</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-role">Artificial Intelligence Intern — Internship Studio</span>
+            <span class="tl-date">Mar 2026 – Jun 2026</span>
+          </div>
+          <p>Applied machine learning algorithms for predictive modeling, data cleaning, feature engineering, accuracy evaluation, and AI workflow documentation.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-role">Mobile App Development with React Native Intern — EduSkills Academy</span>
+            <span class="tl-date">8 Weeks | Issued Oct 2026</span>
+          </div>
+          <p>Built mobile apps using React Native CLI, navigation, API fetching, Context API &amp; Redux, Formik forms, device APIs (camera, location, maps, geofencing, storage), and animations.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-role">Robotics &amp; IoT Intern — PHN Technology</span>
+            <span class="tl-date">2026</span>
+          </div>
+          <p>Designed microcontroller and sensor IoT architectures for real-time telemetry, cloud dashboard streaming, circuit troubleshooting, and firmware debugging.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-role">Web Development Intern — Axcentra</span>
+            <span class="tl-date">4 Weeks | Feb 2026</span>
+          </div>
+          <p>Engineered HTML/CSS components, debugged JS modules, and built Python tools including a Contact Book, Weather API App, Live Crypto Fetcher, and Employee Data Analysis System.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-role">Web Development &amp; JavaScript Intern — EiSystem Technologies</span>
+            <span class="tl-date">8 Weeks | Feb – May 2026</span>
+          </div>
+          <p>Developed interactive JavaScript interfaces, supported responsive migration, joined daily code reviews, and delivered the Guess My Number JS project.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">Filter by domain to explore embedded hardware, AI/ML pipelines, and web/mobile builds.</p>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="ai">AI &amp; ML</button>
+        <button class="filter-btn" data-filter="iot">Embedded &amp; IoT</button>
+        <button class="filter-btn" data-filter="web">Web &amp; Mobile</button>
+      </div>
+
+      <div class="grid" id="projectGrid">
+        <div class="card project" data-cat="iot">
+          <h3>Smart Bionic Arm for Tele-Rehabilitation</h3>
+          <div class="tags"><span class="tag">ESP32</span><span class="tag">ESP-NOW</span><span class="tag">MQTT</span><span class="tag">MPU6050</span><span class="tag">PCA9685</span></div>
+          <p>Tendon-driven prosthetic hand controlled by a wearable sensor glove using dual-stack ESP32 communication for local SG90 servo actuation and cloud telemetry.</p>
+          <div class="impact">B.E. Flagship Capstone — Stage-I Finalized (Dec 2026)</div>
+          <div class="card-footer"><a class="link-sm" href="https://github.com/Pratiksha1209" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+        </div>
+
+        <div class="card project" data-cat="ai">
+          <h3>DeepTrace — Real-Time Deepfake &amp; Voice Detection</h3>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PyTorch</span><span class="tag">Librosa</span></div>
+          <p>Real-time detection prototype identifying deepfake media and synthetic audio via spectral feature extraction served through a FastAPI backend.</p>
+          <div class="impact">Smart India Hackathon 2026 Top 25 College Nominee (Team 31)</div>
+          <div class="card-footer"><a class="link-sm" href="https://github.com/Pratiksha1209" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+        </div>
+
+        <div class="card project" data-cat="ai">
+          <h3>CarePulse AI — Diagnostic &amp; Triage Platform</h3>
+          <div class="tags"><span class="tag">React/Vite</span><span class="tag">FastAPI</span><span class="tag">PyTorch ResNet-18</span></div>
+          <p>Multi-modal full-stack diagnostic and triage web platform pairing a responsive React/Vite frontend with a ResNet-18 inference backend.</p>
+          <div class="impact">IEEE Pune Section R10 ACEI Pitch Submission</div>
+          <div class="card-footer"><a class="link-sm" href="https://github.com/Pratiksha1209" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+        </div>
+
+        <div class="card project" data-cat="ai">
+          <h3>Digital Image Forensics Tool</h3>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">OpenCV</span><span class="tag">ReportLab</span></div>
+          <p>Web forensics suite extracting EXIF metadata, running Error Level Analysis (ELA) to detect tampering, and exporting automated PDF audit reports.</p>
+          <div class="impact">End-to-End Automated Forensic Audit Pipeline</div>
+          <div class="card-footer"><a class="link-sm" href="https://github.com/Pratiksha1209" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+        </div>
+
+        <div class="card project" data-cat="ai">
+          <h3>SkyGuard AI — Weather Anomaly Detection</h3>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit Cloud</span><span class="tag">ML</span></div>
+          <p>Anomaly detection pipeline and live cloud dashboard monitoring Automatic Weather Station temperature, pressure, and humidity telemetry.</p>
+          <div class="impact">Deployed Real-Time Cloud Dashboard</div>
+          <div class="card-footer"><a class="link-sm" href="https://github.com/Pratiksha1209" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+        </div>
+
+        <div class="card project" data-cat="ai">
+          <h3>AeroMotion — Virtual Mouse &amp; Gesture Game</h3>
+          <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">Pygame</span></div>
+          <p>Computer-vision hand-gesture virtual mouse with Pycaw volume control plus a gesture-controlled Pygame space dodger game.</p>
+          <div class="card-footer"><a class="link-sm" href="https://github.com/Pratiksha1209" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+        </div>
+
+        <div class="card project" data-cat="iot">
+          <h3>IoT-Based RFID Attendance Management System</h3>
+          <div class="tags"><span class="tag">ESP32</span><span class="tag">MFRC522</span><span class="tag">MQTT</span><span class="tag">HiveMQ</span></div>
+          <p>Contactless card authentication system publishing scan events over MQTT to a HiveMQ cloud broker with real-time logging.</p>
+          <div class="impact">Accompanied by Published Research Paper</div>
+          <div class="card-footer"><a class="link-sm" href="https://github.com/Pratiksha1209" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+        </div>
+
+        <div class="card project" data-cat="iot">
+          <h3>ESP32 Hardware Suite &amp; 3D Hand Simulator</h3>
+          <div class="tags"><span class="tag">ESP32</span><span class="tag">MPU6050</span><span class="tag">Processing</span><span class="tag">I2C LCD</span></div>
+          <p>Includes a real-time 3D hand-orientation simulator, Wi-Fi-controlled robotic gripper, room thermometer, and ultrasonic distance alert system.</p>
+          <div class="card-footer"><a class="link-sm" href="https://github.com/Pratiksha1209" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+        </div>
+
+        <div class="card project" data-cat="web">
+          <h3>Intelligent Grading System &amp; Task Automation</h3>
+          <div class="tags"><span class="tag">Advanced Java</span><span class="tag">MySQL</span><span class="tag">JDBC</span><span class="tag">Python</span></div>
+          <p>Desktop grading application with JDBC database integration alongside a Python scheduling automation tool.</p>
+          <div class="impact">Reduced manual input by 20%</div>
+          <div class="card-footer"><a class="link-sm" href="https://github.com/Pratiksha1209" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+        </div>
+
+        <div class="card project" data-cat="web">
+          <h3>Full-Stack Portfolio &amp; Weather Monitoring</h3>
+          <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">React</span></div>
+          <p>Responsive web portfolio with dynamic filtering, form validation, and interactive cloud dashboard layouts.</p>
+          <div class="card-footer"><a class="link-sm" href="https://github.com/Pratiksha1209" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements & Certifications -->
+    <section id="achievements">
+      <h2 class="section-title">Publications, Achievements &amp; Certifications</h2>
+      <p class="section-sub">Peer-reviewed publications, national hackathon nominations, leadership, and verified credentials.</p>
+
+      <div class="grid" style="margin-bottom: 28px;">
+        <div class="card">
+          <h3>Research Publications</h3>
+          <p>Published academic research papers earning publication certificates from <strong>IJRASET</strong> and <strong>IRJMETS</strong> (Aug 2026).</p>
+        </div>
+        <div class="card">
+          <h3>Smart India Hackathon 2026</h3>
+          <p>Selected as a <strong>Top 25 College Nominee</strong> (Team DeepTrace, Team 31) for real-time deepfake and synthetic voice detection.</p>
+        </div>
+        <div class="card">
+          <h3>IEEE &amp; Leadership</h3>
+          <p><strong>IEEE Pune Section R10 ACEI</strong> pitch submission (CarePulse AI). Co-organized the E&amp;TC Farewell Ceremony 2026 at KJCOEMR. Award winner in handwriting, debate, and arts/drawing.</p>
+        </div>
+      </div>
+
+      <ul class="cert-list">
+        <li><strong>Mobile App Development with React Native</strong>EduSkills Academy · Oct 2026 (ID: 2026-6D8687B528)</li>
+        <li><strong>Data Analytics with Python</strong>NPTEL — IIT Roorkee · 58% (Roll: NPTEL26CS86S551801921)</li>
+        <li><strong>Full Stack Development (Excellence)</strong>Full Stack Experts Academy, Innomatics · Aug 2026</li>
+        <li><strong>VLSI SoC Design using Verilog HDL</strong>Completed Sep 2026</li>
+        <li><strong>Artificial Intelligence Internship</strong>Internship Studio (Cert: ISAFII3106524)</li>
+        <li><strong>Java Full Stack Developer</strong>EduSkills Academy &amp; National Internship Portal</li>
+        <li><strong>Master Android — App Developer</strong>Infosys Springboard</li>
+        <li><strong>MongoDB Overview &amp; Architecture</strong>MongoDB</li>
+        <li><strong>Programming in Java</strong>NPTEL</li>
+        <li><strong>Web Development Fundamentals</strong>IBM SkillsBuild</li>
+        <li><strong>Green Skills &amp; Artificial Intelligence</strong>Skills4Future (Edunet Foundation)</li>
+        <li><strong>Introduction to Cloud Computing</strong>Simplilearn SkillUp</li>
+        <li><strong>Python Programming</strong>Axcentra</li>
+        <li><strong>Robotics and IoT</strong>PHN Technology</li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="contact-box">
+        <div>
+          <h3 style="margin-bottom: 6px;">Let's build something impactful together.</h3>
+          <p style="color: var(--muted);">Email: <strong style="color:#fff;" id="emailText">pratikshadudhale@gmail.com</strong> | Phone: <strong style="color:#fff;">7028283248</strong></p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="copyBtn">Copy Email</button>
+          <a href="https://github.com/Pratiksha1209" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+          <a href="https://www.linkedin.com/in/pratiksha-dudhale-767b4b377" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Pune, Maharashtra, India · English · Hindi · Marathi · © 2026 Pratiksha Mahesh Dudhale
+  </footer>
+
+  <script>
+    // Project Category Filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projects = document.querySelectorAll('.project');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        projects.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.cat === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Copy Email Button
+    const copyBtn = document.getElementById('copyBtn');
+    const emailText = document.getElementById('emailText').textContent;
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(emailText).then(() => {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => copyBtn.textContent = 'Copy Email', 1800);
+      });
+    });
+  </script>
+</body>
+</html>
